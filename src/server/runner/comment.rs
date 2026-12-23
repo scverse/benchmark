@@ -1,6 +1,6 @@
 use anyhow::Result;
 use askama::Template;
-use chrono::{DateTime, Utc};
+use jiff::Timestamp;
 
 use crate::constants::{is_pr_comparison, ORG, PR_COMPARISON_MARKER};
 use crate::event::Compare;
@@ -34,7 +34,7 @@ pub(super) async fn update(cmp: &Compare, markdown: &str, full: &str, success: b
 struct Comment<'a> {
     pr_comparison_marker: &'a str,
     content: &'a str,
-    now: DateTime<Utc>,
+    now: Timestamp,
     cmp: &'a Compare,
     success: bool,
     failed: &'a [&'a str],
@@ -45,7 +45,7 @@ fn make(cmp: &Compare, content: &str, failed: &[&str], success: bool) -> Result<
         pr_comparison_marker: PR_COMPARISON_MARKER,
         content,
         cmp,
-        now: Utc::now(),
+        now: Timestamp::now(),
         success,
         failed,
     }
