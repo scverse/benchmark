@@ -16,7 +16,7 @@ No changes in benchmarks.
 {% endfor %}{% endif %}{% endif %}
 
 Comparison: <https://github.com/scverse/{{ cmp.repo }}/compare/{{ cmp.commits[0] }}..{{ cmp.commits[1] }}>
-Last changed: <time datetime="{{ now.to_string() }}">{{ now.ts.strftime("%A, %B %d, %Y at %-H:%M %Z").to_string() }}</time>
+Last changed: <time datetime="{{ now.to_string() }}">{{ now.strftime("%A, %B %d, %Y at %-H:%M %Z").to_string() }}</time>
 {% match cmp.check_id %}
 {% when Some with (check_id) %}
 More details: <https://github.com/scverse/{{ cmp.repo }}/pull/{{ cmp.pr }}/checks?check_run_id={{ check_id }}>
